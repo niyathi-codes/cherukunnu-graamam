@@ -1,85 +1,45 @@
 # Cherukunnu | ചെറുകുന്ന്
 
-This project is an Angular-based website hosted on GitHub Pages, about Cherukunnu, a village in Kannur, Kerala. The site provides detailed information about the village's history, culture, significant places, and traditions.
+A one-stop portal for Cherukunnu, a village of little hills and backwaters in Kannur, Kerala.
+Residents can find emergency and local numbers, ask neighbours for help or list their own
+services, and read about the village's history, places and festivals. In Malayalam and English.
 
-## Table of Contents
+## What's in it
 
-- [Introduction](#introduction)
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Technologies Used](#technologies-used)
-- [Contributing](#contributing)
-- [License](#license)
-- [Acknowledgements](#acknowledgements)
+| Page | What it does |
+|---|---|
+| Home | "What do you need?" shortcuts (112, hospital, police, panchayat, help board), village facts, places, festival calendar |
+| Help board | Neighbours post requests ("need an electrician") or list services; every post is reviewed before it goes live |
+| Services | Verified emergency, local and utility numbers with tap-to-call, searchable in both languages; administration and schools |
+| History & culture | Where the name comes from, Kolathiri to British rule, the backwaters and thuruths, landmarks |
+| Places & festivals | Annapoorneswari Temple, Thavam Church, Oliyankara Juma Masjid, Mission Hospital; Vishu Vilakku and theyyam season |
+| Gallery | Photos with a keyboard-friendly viewer; each photo has its own link |
+| Getting here | Train, road and air, plus a map |
 
-## Introduction
+## How it's built
 
-Cherukunnu | ചെറുകുന്ന് aims to preserve and share the heritage of Cherukunnu by providing comprehensive details about its local lifestyle, including religious landmarks, festivals, and community events.
+- **Angular 22**: standalone components, signals, zoneless change detection, new control flow, lazy-loaded routes.
+- **Bilingual without a library.** Every piece of text is a typed `{ en, ml }` pair, and an `I18n` service holds the language in a signal. Switching is instant, nothing is fetched, and the compiler catches a missing translation. Malayalam is the default; the choice is remembered.
+- **Content as data.** Pages render from typed files in `src/app/content/`, so updating a phone number or a festival means editing one line.
+- **Help board API** (`/api/posts`). The page works out on its own whether the backend is running: without it, the board shows "opening soon" and the form is disabled instead of failing.
+- **Design.** Backwater teal and paddy green on cotton white, with a kasavu gold stripe (the border of a set-mundu) as the one bold element. Manjari, self-hosted, covers both scripts. The logo is the five little hills that gave the village its name.
+- **Accessibility.** Skip link, visible focus, `lang` set per language, tap targets sized for phones, phone numbers read digit by digit by screen readers, reduced motion respected.
 
-## Features
+## Run it
 
-- **History and Culture**: Detailed information about Cherukunnu's history and cultural heritage.
-- **Significant Places**: Descriptions and images of important landmarks.
-- **Traditions**: Insights into local festivals and traditions.
-- **Community Events**: Information on community events and activities.
+```sh
+npm install
+npm start        # http://localhost:4200
+npm test
+npm run build    # dist/cherukunnu/browser
+```
 
-## Installation
+Deployed on Vercel (`vercel.json` holds the SPA rewrite and image caching).
 
-To run this project locally, follow these steps:
+## History
 
-1. Clone the repository:
+The first version (2021, Angular 12) lives on in [e-gramam](https://github.com/niyathi-codes/e-gramam).
+It was rebuilt in 2024 on Angular 18, and in 2026 rebuilt again as the portal above.
 
-   ```sh
-   git clone https://github.com/niyathi-codes/cherukunnu-graamam.git
-   ```
-
-2. Navigate to the project directory:
-
-   ```sh
-   cd cherukunnu-graamam
-   ```
-
-3. Install the dependencies:
-
-   ```sh
-   npm install
-   ```
-
-4. Serve the application:
-
-   ```sh
-   ng serve
-   ```
-
-5. Open your browser and navigate to `http://localhost:4200`.
-
-## Usage
-
-Explore the website to learn about Cherukunnu's rich history and vibrant culture. The site is designed to be user-friendly and informative, providing visitors with a virtual tour of the village.
-
-## Technologies Used
-
-- **Angular**: Frontend framework for building the website.
-- **HTML/CSS**: For structuring and styling the pages.
-- **TypeScript**: For adding type safety and enhancing JavaScript.
-- **GitHub Pages**: For hosting the website.
-
-## Contributing
-
-Contributions are welcome! If you have suggestions or improvements, please fork the repository and create a pull request. For major changes, please open an issue first to discuss what you would like to change.
-
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## Acknowledgements
-
-- Thanks to the people of Cherukunnu for their valuable contributions and support.
-- Special thanks to the Angular community for their continuous support and resources.
-
----
-
-Visit the live site: [Cherukunnu | ചെറുകുന്ന്](https://niyathi-codes.github.io/cherukunnu-graamam)
+Phone numbers come from official sources: the Kerala Police site, St. Martin de Porres Hospital's
+site and Kerala government helpline lists.
