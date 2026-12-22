@@ -22,6 +22,7 @@
   --wrap: 72rem;
   --gutter: clamp(1rem, 4vw, 2rem);
   --space: clamp(2.5rem, 6vw, 4.5rem);
+  --header-h: 4.25rem;
   --font: 'Manjari', 'Noto Sans Malayalam', system-ui, sans-serif;
 
   color-scheme: light;
@@ -116,13 +117,10 @@ main:focus { outline: none; }
   svg { width: 100%; height: 100%; }
 }
 
-/* The kasavu border: a thin double gold stripe, like the edge of a set-mundu. */
+/* The kasavu border: one gold line, like the edge of a set-mundu. */
 .kasavu {
-  height: 7px;
-  background:
-    linear-gradient(var(--kasavu), var(--kasavu)) top / 100% 3px no-repeat,
-    linear-gradient(var(--kasavu), var(--kasavu)) bottom / 100% 1.5px no-repeat;
-  opacity: 0.9;
+  height: 3px;
+  background: var(--kasavu);
 }
 
 /* Header */
@@ -138,7 +136,7 @@ main:focus { outline: none; }
   display: flex;
   align-items: center;
   gap: 1rem;
-  min-height: 4.25rem;
+  min-height: var(--header-h);
 }
 
 .brand {
@@ -163,16 +161,25 @@ main:focus { outline: none; }
 .site-header__tools { display: flex; align-items: center; gap: 0.5rem; }
 
 .lang-switch {
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 700;
-  padding: 0.35rem 0.9rem 0.2rem;
+  display: inline-flex;
+  padding: 3px;
   border: 1.5px solid var(--kayal);
   border-radius: 999px;
-  background: transparent;
-  color: var(--kayal);
-  cursor: pointer;
-  &:hover { background: var(--kayal-wash); }
+
+  button {
+    min-width: 2.6rem;
+    padding: 0.3rem 0.7rem 0.15rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--kayal);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    &:hover { background: var(--kayal-wash); }
+    &[aria-pressed='true'] { background: var(--kayal); color: #fff; cursor: default; }
+  }
 }
 
 .menu-button {
@@ -238,7 +245,11 @@ main:focus { outline: none; }
 .hero {
   position: relative;
   display: grid;
-  min-height: min(78vh, 44rem);
+  /* svh = the screen height with mobile browser bars showing, so nothing hides behind them. */
+  height: clamp(22rem, calc(100svh - var(--header-h) - 3px - 2.5rem), 46rem);
+  /* One cell that never grows past the height above, whatever the photo's size. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  overflow: hidden;
   color: #fff;
   background: var(--kayal-deep);
 }

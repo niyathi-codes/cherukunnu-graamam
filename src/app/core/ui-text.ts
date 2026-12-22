@@ -7,8 +7,7 @@ export const ui = {
   skip: tx('Skip to content', 'ഉള്ളടക്കത്തിലേക്ക് പോകുക'),
   menu: tx('Menu', 'മെനു'),
   close: tx('Close', 'അടയ്ക്കുക'),
-  switchTo: tx('മലയാളം', 'English'),
-  switchLabel: tx('Read this site in Malayalam', 'Read this site in English'),
+  language: tx('Language', 'ഭാഷ'),
   call: tx('Call', 'വിളിക്കുക'),
   readMore: tx('Read more', 'കൂടുതൽ വായിക്കാം'),
   nav: {

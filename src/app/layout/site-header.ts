@@ -44,10 +44,12 @@ export const navLinks = [
         </nav>
 
         <div class="site-header__tools">
-          <button type="button" class="lang-switch" (click)="i18n.toggle()"
-                  [attr.lang]="i18n.lang() === 'ml' ? 'en' : 'ml'" [attr.aria-label]="i18n.t(ui.switchLabel)">
-            {{ i18n.t(ui.switchTo) }}
-          </button>
+          <div class="lang-switch" role="group" [attr.aria-label]="i18n.t(ui.language)">
+            <button type="button" lang="en" aria-label="English" title="English"
+                    [attr.aria-pressed]="i18n.lang() === 'en'" (click)="i18n.lang.set('en')">EN</button>
+            <button type="button" lang="ml" aria-label="മലയാളം" title="മലയാളം"
+                    [attr.aria-pressed]="i18n.lang() === 'ml'" (click)="i18n.lang.set('ml')">മല</button>
+          </div>
           <button type="button" class="menu-button" (click)="open.set(!open())"
                   aria-controls="site-nav" [attr.aria-expanded]="open()">
             <app-icon [name]="open() ? 'close' : 'menu'" />
