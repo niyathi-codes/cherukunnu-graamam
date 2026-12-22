@@ -224,15 +224,23 @@ main:focus { outline: none; }
     padding: 0.5rem var(--gutter) 1rem;
   }
 
+  ul { display: grid; gap: 0.15rem; padding-inline: 0.5rem; }
+
   a {
     display: block;
-    padding: 0.7rem 0 0.55rem;
-    border-bottom: 1px solid var(--line);
+    /* Text lines up with the logo; the highlight sits slightly inside the screen edge. */
+    padding: 0.7rem calc(var(--gutter) - 0.5rem) 0.55rem;
+    border-radius: 12px;
     color: var(--ink);
     text-decoration: none;
     font-weight: 700;
-    &.is-active { color: var(--kayal); }
   }
+}
+
+/* Active page: a soft teal pill. Gold stays for the page border only. */
+.site-nav a.is-active {
+  background: var(--kayal-wash);
+  color: var(--kayal-deep);
 }
 
 @media (min-width: 68rem) {
@@ -250,8 +258,8 @@ main:focus { outline: none; }
       border-radius: var(--radius-small);
       font-size: 0.95rem;
       white-space: nowrap;
-      &:hover { background: var(--kayal-wash); }
-      &.is-active { box-shadow: inset 0 -3px 0 var(--kasavu); border-radius: 0; }
+      border-radius: 999px;
+      &:hover { background: #eef5f3; }
     }
   }
 }
