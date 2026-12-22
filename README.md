@@ -21,7 +21,7 @@ services, and read about the village's history, places and festivals. In Malayal
 - **Angular 22**: standalone components, signals, zoneless change detection, new control flow, lazy-loaded routes.
 - **Bilingual without a library.** Every piece of text is a typed `{ en, ml }` pair, and an `I18n` service holds the language in a signal. Switching is instant, nothing is fetched, and the compiler catches a missing translation. Malayalam is the default; the choice is remembered.
 - **Content as data.** Pages render from typed files in `src/app/content/`, so updating a phone number or a festival means editing one line.
-- **Help board API** (`/api/posts`). The page works out on its own whether the backend is running: without it, the board shows "opening soon" and the form is disabled instead of failing.
+- **Help board backend.** Vercel functions (`api/`) on Postgres (Neon). New posts are validated on the server and saved as pending; volunteers approve them at `/admin`. A hidden honeypot field and a link filter catch bots, each person can post three times a day, and posts drop off after 30 days. Without the backend, the board shows "opening soon" instead of failing.
 - **Design.** Backwater teal and paddy green on cotton white, with a kasavu gold stripe (the border of a set-mundu) as the one bold element. Manjari, self-hosted, covers both scripts. The logo is the five little hills that gave the village its name.
 - **Accessibility.** Skip link, visible focus, `lang` set per language, tap targets sized for phones, phone numbers read digit by digit by screen readers, reduced motion respected.
 
@@ -32,7 +32,16 @@ npm install
 npm start        # http://localhost:4200
 npm test
 npm run build    # dist/cherukunnu/browser
+npm run test:api # backend rules
 ```
+
+The backend needs these environment variables in Vercel:
+
+| Variable | What it is |
+|---|---|
+| `DATABASE_URL` | Added automatically when a Neon database is connected to the project |
+| `ADMIN_PASSWORD` | The volunteer password for `/admin` |
+| `IP_SALT` | Optional. Any random text, used when hashing IPs for the daily limit |
 
 Deployed on Vercel (`vercel.json` holds the SPA rewrite and image caching).
 

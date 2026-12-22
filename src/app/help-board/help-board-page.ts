@@ -8,7 +8,7 @@ import { I18n } from '../core/i18n';
 import { CallButton } from '../shared/call-button';
 import { HelpBoardApi, NewPost } from './help-board.api';
 
-type SendState = 'idle' | 'sending' | 'sent' | 'failed';
+type SendState = 'idle' | 'sending' | 'sent' | 'failed' | 'limited';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -150,8 +150,8 @@ type SendState = 'idle' | 'sending' | 'sent' | 'failed';
             </label>
             @if (showError('consent')) { <small class="field__error">{{ i18n.t(t.form.needConsent) }}</small> }
 
-            @if (sendState() === 'failed') {
-              <p class="field__error" role="alert">{{ i18n.t(t.form.failed) }}</p>
+            @if (sendState() === 'failed' || sendState() === 'limited') {
+              <p class="field__error" role="alert">{{ i18n.t(sendState() === 'limited' ? t.form.tooMany : t.form.failed) }}</p>
             }
             @if (closed()) {
               <p class="muted">{{ i18n.t(t.form.closed) }}</p>
@@ -226,7 +226,7 @@ export default class HelpBoardPage {
     this.sendState.set('sending');
     this.api.create(post).subscribe({
       next: () => this.sendState.set('sent'),
-      error: () => this.sendState.set('failed'),
+      error: (e: { status?: number }) => this.sendState.set(e.status === 429 ? 'limited' : 'failed'),
     });
   }
 

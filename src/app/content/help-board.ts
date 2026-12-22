@@ -74,6 +74,10 @@ export const helpText = {
       'നന്ദി. ഒരു വളണ്ടിയർ പരിശോധിച്ച ശേഷം, സാധാരണ ഒരു ദിവസത്തിനകം, പോസ്റ്റ് കാണാം.',
     ),
     another: tx('Post another', 'മറ്റൊന്ന് പോസ്റ്റ് ചെയ്യുക'),
+    tooMany: tx(
+      'You have posted 3 times today. Please try again tomorrow.',
+      'ഇന്ന് 3 തവണ പോസ്റ്റ് ചെയ്തു. നാളെ വീണ്ടും ശ്രമിക്കുക.',
+    ),
     failed: tx('Could not send your post. Please try again.', 'പോസ്റ്റ് അയയ്ക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.'),
     closed: tx('Posting opens with the help board.', 'സഹായ ബോർഡ് തുറക്കുമ്പോൾ പോസ്റ്റ് ചെയ്യാം.'),
     required: tx('Please fill this in.', 'ഇത് പൂരിപ്പിക്കുക.'),
