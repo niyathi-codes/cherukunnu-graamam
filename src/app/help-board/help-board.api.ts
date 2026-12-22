@@ -1,0 +1,42 @@
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { Observable, catchError, map, of, throwError } from 'rxjs';
+import { PostKind } from '../content/help-board';
+
+export interface Post {
+  id: string;
+  kind: PostKind;
+  category: string;
+  title: string;
+  details: string;
+  area: string;
+  name: string;
+  phone: string;
+  createdAt: string;
+}
+
+export type NewPost = Omit<Post, 'id' | 'createdAt'> & { consent: true; website?: string };
+
+/** `closed` means the backend isn't switched on yet (no /api on this host). */
+export type BoardState = { status: 'open'; posts: Post[] } | { status: 'closed' };
+
+@Injectable({ providedIn: 'root' })
+export class HelpBoardApi {
+  private readonly http = inject(HttpClient);
+
+  list(kind: PostKind): Observable<BoardState> {
+    return this.http.get<{ posts: Post[] }>('/api/posts', { params: { kind } }).pipe(
+      map(({ posts }): BoardState => ({ status: 'open', posts })),
+      catchError((error: HttpErrorResponse) =>
+        // 404, or an HTML page instead of JSON (status 200), both mean no backend yet.
+        error.status === 404 || error.status === 200
+          ? of<BoardState>({ status: 'closed' })
+          : throwError(() => error),
+      ),
+    );
+  }
+
+  create(post: NewPost): Observable<void> {
+    return this.http.post<void>('/api/posts', post);
+  }
+}
