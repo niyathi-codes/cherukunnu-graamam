@@ -1,5 +1,5 @@
-import { configured, notSetUp, DAILY_LIMIT, LIVE_DAYS, ensureSchema, hashIp, json, sql } from './_lib/db';
-import { checkPost } from './_lib/validate';
+import { configured, notSetUp, DAILY_LIMIT, LIVE_DAYS, ensureSchema, hashIp, json, sql } from './_lib/db.js';
+import { checkPost } from './_lib/validate.js';
 
 /** GET /api/posts?kind=request|offer → approved posts from the last 30 days. */
 export async function GET(request: Request) {

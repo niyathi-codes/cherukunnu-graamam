@@ -1,4 +1,4 @@
-import { configured, notSetUp, LIVE_DAYS, ensureSchema, isAdmin, json, sql } from '../_lib/db';
+import { configured, notSetUp, LIVE_DAYS, ensureSchema, isAdmin, json, sql } from '../_lib/db.js';
 
 /** GET /api/admin/posts?status=pending|approved → posts for volunteers to review. */
 export async function GET(request: Request) {
