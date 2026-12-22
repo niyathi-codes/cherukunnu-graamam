@@ -1,8 +1,9 @@
-import { DAILY_LIMIT, LIVE_DAYS, ensureSchema, hashIp, json, sql } from './_lib/db';
+import { configured, notSetUp, DAILY_LIMIT, LIVE_DAYS, ensureSchema, hashIp, json, sql } from './_lib/db';
 import { checkPost } from './_lib/validate';
 
 /** GET /api/posts?kind=request|offer → approved posts from the last 30 days. */
 export async function GET(request: Request) {
+  if (!configured) return notSetUp();
   const kind = new URL(request.url).searchParams.get('kind') === 'offer' ? 'offer' : 'request';
   await ensureSchema();
   const posts = await sql`
@@ -17,6 +18,7 @@ export async function GET(request: Request) {
 
 /** POST /api/posts → saves a post as pending, for a volunteer to review. */
 export async function POST(request: Request) {
+  if (!configured) return notSetUp();
   let body: unknown;
   try {
     body = await request.json();

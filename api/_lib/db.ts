@@ -1,8 +1,16 @@
 import { neon } from '@neondatabase/serverless';
 import { createHash, timingSafeEqual } from 'node:crypto';
 
-/** DATABASE_URL is added by Vercel when the Neon database is connected. */
-export const sql = neon(process.env['DATABASE_URL'] ?? '');
+const url = process.env['DATABASE_URL'];
+
+/** False until a Neon database is connected in Vercel (that adds DATABASE_URL). */
+export const configured = Boolean(url);
+
+/** neon() throws on an empty URL, so only create the client when there is one. */
+export const sql = (url ? neon(url) : null) as ReturnType<typeof neon>;
+
+/** The help board answers 404 until it has a database; the site shows "opening soon". */
+export const notSetUp = () => json({ error: 'help board not set up yet' }, 404);
 
 let ready: Promise<unknown> | null = null;
 

@@ -1,7 +1,8 @@
-import { LIVE_DAYS, ensureSchema, isAdmin, json, sql } from '../_lib/db';
+import { configured, notSetUp, LIVE_DAYS, ensureSchema, isAdmin, json, sql } from '../_lib/db';
 
 /** GET /api/admin/posts?status=pending|approved → posts for volunteers to review. */
 export async function GET(request: Request) {
+  if (!configured) return notSetUp();
   if (!isAdmin(request)) return json({ error: 'wrong password' }, 401);
   const status = new URL(request.url).searchParams.get('status') === 'approved' ? 'approved' : 'pending';
   await ensureSchema();
@@ -21,6 +22,7 @@ export async function GET(request: Request) {
 
 /** POST /api/admin/posts { id, action: 'approve' | 'reject' } */
 export async function POST(request: Request) {
+  if (!configured) return notSetUp();
   if (!isAdmin(request)) return json({ error: 'wrong password' }, 401);
   let body: { id?: unknown; action?: unknown };
   try {
