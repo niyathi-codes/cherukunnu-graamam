@@ -1,6 +1,6 @@
 # Cherukunnu | ചെറുകുന്ന്
 
-This project is an Angular-based website hosted on GitHub Pages, focusing on the village of Girona. The site provides detailed information about the village's history, culture, significant places, and traditions.
+This project is an Angular-based website hosted on GitHub Pages, about Cherukunnu, a village in Kannur, Kerala. The site provides detailed information about the village's history, culture, significant places, and traditions.
 
 ## Table of Contents
 
@@ -15,11 +15,11 @@ This project is an Angular-based website hosted on GitHub Pages, focusing on the
 
 ## Introduction
 
-Cherukunnu | ചെറുകുന്ന് aims to preserve and share the heritage of Girona by providing comprehensive details about its local lifestyle, including religious landmarks, festivals, and community events.
+Cherukunnu | ചെറുകുന്ന് aims to preserve and share the heritage of Cherukunnu by providing comprehensive details about its local lifestyle, including religious landmarks, festivals, and community events.
 
 ## Features
 
-- **History and Culture**: Detailed information about Girona's history and cultural heritage.
+- **History and Culture**: Detailed information about Cherukunnu's history and cultural heritage.
 - **Significant Places**: Descriptions and images of important landmarks.
 - **Traditions**: Insights into local festivals and traditions.
 - **Community Events**: Information on community events and activities.
@@ -31,7 +31,7 @@ To run this project locally, follow these steps:
 1. Clone the repository:
 
    ```sh
-   git clone https://github.com/niyathi-ramesh/cherukunnu-graamam.git
+   git clone https://github.com/niyathi-codes/cherukunnu-graamam.git
    ```
 
 2. Navigate to the project directory:
@@ -56,7 +56,7 @@ To run this project locally, follow these steps:
 
 ## Usage
 
-Explore the website to learn about Girona's rich history and vibrant culture. The site is designed to be user-friendly and informative, providing visitors with a virtual tour of the village.
+Explore the website to learn about Cherukunnu's rich history and vibrant culture. The site is designed to be user-friendly and informative, providing visitors with a virtual tour of the village.
 
 ## Technologies Used
 
@@ -77,9 +77,9 @@ Contributions are welcome! If you have suggestions or improvements, please fork 
 
 ## Acknowledgements
 
-- Thanks to the residents of Girona for their valuable contributions and support.
+- Thanks to the people of Cherukunnu for their valuable contributions and support.
 - Special thanks to the Angular community for their continuous support and resources.
 
 ---
 
-Visit the live site: [Cherukunnu | ചെറുകുന്ന്](https://niyathi-ramesh.github.io/cherukunnu-graamam)
+Visit the live site: [Cherukunnu | ചെറുകുന്ന്](https://niyathi-codes.github.io/cherukunnu-graamam)
