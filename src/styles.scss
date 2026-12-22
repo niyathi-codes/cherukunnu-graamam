@@ -161,26 +161,41 @@ main:focus { outline: none; }
 .site-header__tools { display: flex; align-items: center; gap: 0.5rem; }
 
 .lang-switch {
-  display: inline-flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   padding: 3px;
   border: 1.5px solid var(--kayal);
   border-radius: 999px;
 
   button {
-    min-width: 2.6rem;
-    padding: 0.3rem 0.7rem 0.15rem;
+    position: relative;
+    z-index: 1;
+    padding: 0.3rem 0.75rem 0.15rem;
     border: 0;
-    border-radius: 999px;
     background: transparent;
     color: var(--kayal);
     font: inherit;
     font-size: 0.9rem;
     font-weight: 700;
+    white-space: nowrap;
     cursor: pointer;
-    &:hover { background: var(--kayal-wash); }
-    &[aria-pressed='true'] { background: var(--kayal); color: #fff; cursor: default; }
+    transition: color 0.25s ease;
+    &[aria-pressed='true'] { color: #fff; cursor: default; }
   }
 }
+
+/* The knob slides under whichever language is on. */
+.lang-switch__knob {
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: var(--kayal);
+  transition: transform 0.25s ease;
+}
+
+.lang-switch--ml .lang-switch__knob { transform: translateX(100%); }
 
 .menu-button {
   display: inline-flex;
@@ -239,6 +254,22 @@ main:focus { outline: none; }
       &.is-active { box-shadow: inset 0 -3px 0 var(--kasavu); border-radius: 0; }
     }
   }
+}
+
+
+/* Small phones: the language switch needs the room more than the tagline. */
+@media (max-width: 26rem) {
+  .brand__tag { display: none; }
+  .hills-mark { width: 2.2rem; }
+  .site-header__inner { gap: 0.5rem; }
+  .lang-switch button { padding-inline: 0.5rem; font-size: 0.85rem; }
+}
+
+@media (max-width: 23rem) {
+  .site-header__inner { padding-inline: 0.75rem; }
+  .brand__name { font-size: 1.05rem; }
+  .menu-button { padding: 0.35rem; }
+  .lang-switch button { padding-inline: 0.4rem; }
 }
 
 /* Hero */
