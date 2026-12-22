@@ -39,12 +39,16 @@ const text = {
         <ul class="known-for">
           @for (place of landmarks; track place.id) {
             <li>
-              <a [routerLink]="'/places'" [fragment]="place.id">{{ i18n.t(place.name) }}</a>
+              <a [routerLink]="i18n.path('/places')" [fragment]="place.id">{{
+                i18n.t(place.name)
+              }}</a>
               <span>{{ i18n.t(place.kind) }}</span>
             </li>
           }
         </ul>
-        <a class="text-link" routerLink="/places">{{ i18n.t(text.places) }} <app-icon name="arrow" /></a>
+        <a class="text-link" [routerLink]="i18n.path('/places')"
+          >{{ i18n.t(text.places) }} <app-icon name="arrow"
+        /></a>
       </div>
     </div>
   `,

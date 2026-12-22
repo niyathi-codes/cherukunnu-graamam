@@ -38,8 +38,12 @@ const text = {
       <label class="search">
         <span class="visually-hidden">{{ i18n.t(text.search) }}</span>
         <app-icon name="search" />
-        <input type="search" [placeholder]="i18n.t(text.searchHint)" [value]="query()"
-               (input)="query.set($any($event.target).value)" />
+        <input
+          type="search"
+          [placeholder]="i18n.t(text.searchHint)"
+          [value]="query()"
+          (input)="query.set($any($event.target).value)"
+        />
       </label>
 
       @for (group of groups(); track group.id) {
@@ -69,7 +73,9 @@ const text = {
 
       <aside class="callout">
         <p>{{ i18n.t(text.missing) }}</p>
-        <a class="button" routerLink="/help">{{ i18n.t(text.toBoard) }} <app-icon name="arrow" /></a>
+        <a class="button" [routerLink]="i18n.path('/help')"
+          >{{ i18n.t(text.toBoard) }} <app-icon name="arrow"
+        /></a>
       </aside>
     </div>
 
@@ -79,7 +85,10 @@ const text = {
           <h2>{{ i18n.t(text.admin) }}</h2>
           <dl class="kv">
             @for (row of administration; track row.label.en) {
-              <div><dt>{{ i18n.t(row.label) }}</dt><dd>{{ i18n.t(row.value) }}</dd></div>
+              <div>
+                <dt>{{ i18n.t(row.label) }}</dt>
+                <dd>{{ i18n.t(row.value) }}</dd>
+              </div>
             }
           </dl>
         </div>
@@ -87,11 +96,15 @@ const text = {
           <h2>{{ i18n.t(text.education) }}</h2>
           <h3>{{ i18n.t(text.schools) }}</h3>
           <ul class="plain-list">
-            @for (s of schools; track s.en) { <li>{{ i18n.t(s) }}</li> }
+            @for (s of schools; track s.en) {
+              <li>{{ i18n.t(s) }}</li>
+            }
           </ul>
           <h3>{{ i18n.t(text.colleges) }}</h3>
           <ul class="plain-list">
-            @for (c of colleges; track c.en) { <li>{{ i18n.t(c) }}</li> }
+            @for (c of colleges; track c.en) {
+              <li>{{ i18n.t(c) }}</li>
+            }
           </ul>
         </div>
       </div>

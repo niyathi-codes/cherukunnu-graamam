@@ -26,11 +26,19 @@ export const contactGroups: ContactGroup[] = [
     title: tx('Emergency', 'അടിയന്തരം'),
     urgent: true,
     contacts: [
-      { name: tx('Any emergency', 'ഏത് അടിയന്തര ഘട്ടത്തിലും'), note: tx('Police, fire and ambulance', 'പോലീസ്, ഫയർ, ആംബുലൻസ്'), phones: ['112'] },
+      {
+        name: tx('Any emergency', 'ഏത് അടിയന്തര ഘട്ടത്തിലും'),
+        note: tx('Police, fire and ambulance', 'പോലീസ്, ഫയർ, ആംബുലൻസ്'),
+        phones: ['112'],
+      },
       { name: tx('Ambulance', 'ആംബുലൻസ്'), phones: ['108'] },
       { name: tx('Fire and rescue', 'ഫയർ ആൻഡ് റെസ്ക്യൂ'), phones: ['101'] },
       { name: tx('Police', 'പോലീസ്'), phones: ['100'] },
-      { name: tx('Women helpline (Mitra)', 'വനിതാ ഹെൽപ്‌ലൈൻ (മിത്ര)'), note: tx('24 hours', '24 മണിക്കൂറും'), phones: ['181'] },
+      {
+        name: tx('Women helpline (Mitra)', 'വനിതാ ഹെൽപ്‌ലൈൻ (മിത്ര)'),
+        note: tx('24 hours', '24 മണിക്കൂറും'),
+        phones: ['181'],
+      },
       { name: tx('Child helpline', 'ചൈൽഡ് ഹെൽപ്‌ലൈൻ'), phones: ['1098'] },
       { name: tx('Cyber crime', 'സൈബർ കുറ്റകൃത്യം'), phones: ['1930'] },
     ],
@@ -49,18 +57,34 @@ export const contactGroups: ContactGroup[] = [
         note: tx('Emergency numbers, any time', 'അടിയന്തര നമ്പറുകൾ, ഏതു സമയത്തും'),
         phones: ['04972860223', '04972860373', '04972860271'],
       },
-      { name: tx('Cherukunnu Grama Panchayat office', 'ചെറുകുന്ന് ഗ്രാമപഞ്ചായത്ത് ഓഫീസ്'), phones: ['04972860238'] },
-      { name: tx('Sree Annapoorneswari Temple office', 'ശ്രീ അന്നപൂർണേശ്വരി ക്ഷേത്രം ഓഫീസ്'), phones: ['04972862603'] },
+      {
+        name: tx('Cherukunnu Grama Panchayat office', 'ചെറുകുന്ന് ഗ്രാമപഞ്ചായത്ത് ഓഫീസ്'),
+        phones: ['04972860238'],
+      },
+      {
+        name: tx('Sree Annapoorneswari Temple office', 'ശ്രീ അന്നപൂർണേശ്വരി ക്ഷേത്രം ഓഫീസ്'),
+        phones: ['04972862603'],
+      },
     ],
   },
   {
     id: 'utilities',
     title: tx('Power, water and disasters', 'വൈദ്യുതി, വെള്ളം, ദുരന്തം'),
     contacts: [
-      { name: tx('KSEB: power cuts and complaints', 'കെ.എസ്.ഇ.ബി: വൈദ്യുതി തകരാർ, പരാതികൾ'), phones: ['1912'] },
-      { name: tx('KSEB: accidents and emergencies', 'കെ.എസ്.ഇ.ബി: അപകടം, അടിയന്തരം'), phones: ['9496010101'] },
+      {
+        name: tx('KSEB: power cuts and complaints', 'കെ.എസ്.ഇ.ബി: വൈദ്യുതി തകരാർ, പരാതികൾ'),
+        phones: ['1912'],
+      },
+      {
+        name: tx('KSEB: accidents and emergencies', 'കെ.എസ്.ഇ.ബി: അപകടം, അടിയന്തരം'),
+        phones: ['9496010101'],
+      },
       { name: tx('Kerala Water Authority', 'കേരള വാട്ടർ അതോറിറ്റി'), phones: ['1916'] },
-      { name: tx('District disaster control room', 'ജില്ലാ ദുരന്ത നിവാരണ കൺട്രോൾ റൂം'), note: tx('Floods, landslides, heavy rain', 'വെള്ളപ്പൊക്കം, മണ്ണിടിച്ചിൽ, കനത്ത മഴ'), phones: ['1077'] },
+      {
+        name: tx('District disaster control room', 'ജില്ലാ ദുരന്ത നിവാരണ കൺട്രോൾ റൂം'),
+        note: tx('Floods, landslides, heavy rain', 'വെള്ളപ്പൊക്കം, മണ്ണിടിച്ചിൽ, കനത്ത മഴ'),
+        phones: ['1077'],
+      },
     ],
   },
 ];

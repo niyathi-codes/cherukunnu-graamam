@@ -20,7 +20,9 @@ import { navLinks } from './site-header';
         </div>
         <ul class="site-footer__links">
           @for (link of links; track link.path) {
-            <li><a [routerLink]="link.path">{{ i18n.t(link.label) }}</a></li>
+            <li>
+              <a [routerLink]="i18n.path(link.path)">{{ i18n.t(link.label) }}</a>
+            </li>
           }
         </ul>
         <p class="site-footer__note">{{ i18n.t(ui.footer.numbersNote) }}</p>

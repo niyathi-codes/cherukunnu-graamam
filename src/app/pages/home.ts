@@ -17,7 +17,10 @@ interface Task {
 }
 
 const text = {
-  heroLine: tx('A village of little hills and backwaters, in Kannur', 'കുന്നുകളുടെയും കായലുകളുടെയും ഗ്രാമം, കണ്ണൂർ'),
+  heroLine: tx(
+    'A village of little hills and backwaters, in Kannur',
+    'കുന്നുകളുടെയും കായലുകളുടെയും ഗ്രാമം, കണ്ണൂർ',
+  ),
   heroName: tx('Cherukunnu', 'ചെറുകുന്ന്'),
   heroOther: tx('ചെറുകുന്ന്', 'Cherukunnu'),
   needTitle: tx('What do you need?', 'എന്താണ് വേണ്ടത്?'),
@@ -31,12 +34,46 @@ const text = {
 };
 
 const tasks: Task[] = [
-  { icon: 'alert', label: tx('Emergency', 'അടിയന്തരം'), sub: tx('Call 112', '112 വിളിക്കുക'), href: 'tel:112', urgent: true },
-  { icon: 'hospital', label: tx('Hospital', 'ആശുപത്രി'), sub: tx('Mission Hospital, 24 hours', 'മിഷൻ ആശുപത്രി, 24 മണിക്കൂർ'), link: '/services', fragment: 'local' },
-  { icon: 'police', label: tx('Police', 'പോലീസ്'), sub: tx('Kannapuram station', 'കണ്ണപുരം സ്റ്റേഷൻ'), link: '/services', fragment: 'local' },
-  { icon: 'office', label: tx('Panchayat & offices', 'പഞ്ചായത്ത്, ഓഫീസുകൾ'), sub: tx('Numbers and details', 'നമ്പറുകളും വിവരങ്ങളും'), link: '/services' },
-  { icon: 'hand', label: tx('Ask for help', 'സഹായം ചോദിക്കുക'), sub: tx('Post on the help board', 'സഹായ ബോർഡിൽ പോസ്റ്റ് ചെയ്യുക'), link: '/help' },
-  { icon: 'store', label: tx('Find a local service', 'നാട്ടിലെ സേവനങ്ങൾ'), sub: tx('Autos, repairs, home help', 'ഓട്ടോ, റിപ്പയർ, വീട്ടുജോലി'), link: '/help', fragment: 'offers' },
+  {
+    icon: 'alert',
+    label: tx('Emergency', 'അടിയന്തരം'),
+    sub: tx('Call 112', '112 വിളിക്കുക'),
+    href: 'tel:112',
+    urgent: true,
+  },
+  {
+    icon: 'hospital',
+    label: tx('Hospital', 'ആശുപത്രി'),
+    sub: tx('Mission Hospital, 24 hours', 'മിഷൻ ആശുപത്രി, 24 മണിക്കൂർ'),
+    link: '/services',
+    fragment: 'local',
+  },
+  {
+    icon: 'police',
+    label: tx('Police', 'പോലീസ്'),
+    sub: tx('Kannapuram station', 'കണ്ണപുരം സ്റ്റേഷൻ'),
+    link: '/services',
+    fragment: 'local',
+  },
+  {
+    icon: 'office',
+    label: tx('Panchayat & offices', 'പഞ്ചായത്ത്, ഓഫീസുകൾ'),
+    sub: tx('Numbers and details', 'നമ്പറുകളും വിവരങ്ങളും'),
+    link: '/services',
+  },
+  {
+    icon: 'hand',
+    label: tx('Ask for help', 'സഹായം ചോദിക്കുക'),
+    sub: tx('Post on the help board', 'സഹായ ബോർഡിൽ പോസ്റ്റ് ചെയ്യുക'),
+    link: '/help',
+  },
+  {
+    icon: 'store',
+    label: tx('Find a local service', 'നാട്ടിലെ സേവനങ്ങൾ'),
+    sub: tx('Autos, repairs, home help', 'ഓട്ടോ, റിപ്പയർ, വീട്ടുജോലി'),
+    link: '/help',
+    fragment: 'offers',
+  },
 ];
 
 @Component({
@@ -48,7 +85,9 @@ const tasks: Task[] = [
       <div class="hero__text wrap">
         <p class="hero__line">{{ i18n.t(text.heroLine) }}</p>
         <h1 class="hero__name">{{ i18n.t(text.heroName) }}</h1>
-        <p class="hero__other" [attr.lang]="i18n.lang() === 'ml' ? 'en' : 'ml'">{{ i18n.t(text.heroOther) }}</p>
+        <p class="hero__other" [attr.lang]="i18n.lang() === 'ml' ? 'en' : 'ml'">
+          {{ i18n.t(text.heroOther) }}
+        </p>
       </div>
       <div class="kasavu kasavu--wide" aria-hidden="true"></div>
     </section>
@@ -65,7 +104,7 @@ const tasks: Task[] = [
                 <span class="task__sub">{{ i18n.t(task.sub) }}</span>
               </a>
             } @else {
-              <a class="task" [routerLink]="task.link" [fragment]="task.fragment">
+              <a class="task" [routerLink]="i18n.path(task.link!)" [fragment]="task.fragment">
                 <app-icon [name]="task.icon" />
                 <span class="task__label">{{ i18n.t(task.label) }}</span>
                 <span class="task__sub">{{ i18n.t(task.sub) }}</span>
@@ -83,7 +122,9 @@ const tasks: Task[] = [
           @for (p of intro; track $index) {
             <p>{{ i18n.t(p) }}</p>
           }
-          <a class="text-link" routerLink="/history">{{ i18n.t(text.storyLink) }} <app-icon name="arrow" /></a>
+          <a class="text-link" [routerLink]="i18n.path('/history')"
+            >{{ i18n.t(text.storyLink) }} <app-icon name="arrow"
+          /></a>
         </div>
         <dl class="facts">
           @for (fact of facts; track fact.label.en) {
@@ -104,7 +145,9 @@ const tasks: Task[] = [
             <p class="card__kind">{{ i18n.t(place.kind) }}</p>
             <h3 class="card__title">{{ i18n.t(place.name) }}</h3>
             <p>{{ i18n.t(place.paragraphs[0]) }}</p>
-            <a class="text-link" routerLink="/places" [fragment]="place.id">{{ i18n.t(ui.readMore) }} <app-icon name="arrow" /></a>
+            <a class="text-link" [routerLink]="i18n.path('/places')" [fragment]="place.id"
+              >{{ i18n.t(ui.readMore) }} <app-icon name="arrow"
+            /></a>
           </li>
         }
       </ul>
@@ -119,7 +162,9 @@ const tasks: Task[] = [
           </li>
         }
       </ol>
-      <a class="text-link" routerLink="/places">{{ i18n.t(text.allPlaces) }} <app-icon name="arrow" /></a>
+      <a class="text-link" [routerLink]="i18n.path('/places')"
+        >{{ i18n.t(text.allPlaces) }} <app-icon name="arrow"
+      /></a>
     </section>
 
     <section class="wrap section">
@@ -127,13 +172,21 @@ const tasks: Task[] = [
       <ul class="strip">
         @for (photo of strip; track photo.file) {
           <li>
-            <a routerLink="/gallery" [fragment]="photo.file">
-              <img [src]="'images/thumbs/' + photo.file" [alt]="i18n.t(photo.caption)" loading="lazy" width="640" height="360" />
+            <a [routerLink]="i18n.path('/gallery')" [fragment]="photo.file">
+              <img
+                [src]="'images/thumbs/' + photo.file"
+                [alt]="i18n.t(photo.caption)"
+                loading="lazy"
+                width="640"
+                height="360"
+              />
             </a>
           </li>
         }
       </ul>
-      <a class="text-link" routerLink="/gallery">{{ i18n.t(text.allPhotos) }} <app-icon name="arrow" /></a>
+      <a class="text-link" [routerLink]="i18n.path('/gallery')"
+        >{{ i18n.t(text.allPhotos) }} <app-icon name="arrow"
+      /></a>
     </section>
   `,
 })

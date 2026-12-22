@@ -33,7 +33,9 @@
               "@fontsource/manjari/400.css",
               "@fontsource/manjari/700.css",
               "src/styles.scss"
-            ]
+            ],
+            "server": "src/main.server.ts",
+            "outputMode": "static"
           },
           "configurations": {
             "production": {

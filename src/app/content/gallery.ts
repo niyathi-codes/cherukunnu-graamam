@@ -10,7 +10,10 @@ const water = tx('Backwater', 'കായൽ');
 export const photos: Photo[] = [
   { file: 'gallery-18.jpg', caption: tx('Out on the backwater by boat', 'തോണിയിൽ കായലിലൂടെ') },
   { file: 'gallery-17.jpg', caption: tx('A boat at sunset', 'സന്ധ്യയ്ക്ക് ഒരു തോണി') },
-  { file: 'gallery-20.jpg', caption: tx('A shrine dressed with kuruthola', 'കുരുത്തോല അലങ്കാരമുള്ള കാവ്') },
+  {
+    file: 'gallery-20.jpg',
+    caption: tx('A shrine dressed with kuruthola', 'കുരുത്തോല അലങ്കാരമുള്ള കാവ്'),
+  },
   { file: 'gallery-15.jpg', caption: tx('Thuruths in the backwater', 'കായലിലെ തുരുത്തുകൾ') },
   { file: 'gallery-19.jpg', caption: tx('A jetty on the water', 'കായലിലെ കടവ്') },
   { file: 'gallery-16.jpg', caption: tx('Boats tied at the bank', 'കരയിൽ കെട്ടിയിട്ട തോണികൾ') },

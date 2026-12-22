@@ -3,11 +3,22 @@
   "framework": "angular",
   "buildCommand": "npm run build",
   "outputDirectory": "dist/cherukunnu/browser",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.csr.html"
+    }
+  ],
   "headers": [
     {
       "source": "/images/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
     }
-  ]
+  ],
+  "trailingSlash": false
 }

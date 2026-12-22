@@ -6,7 +6,10 @@ import { ui } from '../core/ui-text';
 import { Icon } from '../shared/icon';
 
 const text = {
-  lead: tx('By train, bus or air: how to reach Cherukunnu.', 'ട്രെയിനിലോ ബസിലോ വിമാനത്തിലോ: ചെറുകുന്നിൽ എങ്ങനെ എത്താം.'),
+  lead: tx(
+    'By train, bus or air: how to reach Cherukunnu.',
+    'ട്രെയിനിലോ ബസിലോ വിമാനത്തിലോ: ചെറുകുന്നിൽ എങ്ങനെ എത്താം.',
+  ),
   directions: tx('Get directions in Google Maps', 'ഗൂഗിൾ മാപ്‌സിൽ വഴി കാണുക'),
   mapTitle: tx('Map of Cherukunnu', 'ചെറുകുന്നിന്റെ ഭൂപടം'),
 };
@@ -34,7 +37,12 @@ const text = {
       </ul>
 
       <div class="map">
-        <iframe [src]="map" [title]="i18n.t(text.mapTitle)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe
+          [src]="map"
+          [title]="i18n.t(text.mapTitle)"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
       </div>
       <a class="button" [href]="directionsUrl" target="_blank" rel="noopener">
         <app-icon name="map" /> {{ i18n.t(text.directions) }}

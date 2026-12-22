@@ -24,7 +24,7 @@ export const navLinks = [
   template: `
     <header class="site-header">
       <div class="site-header__inner wrap">
-        <a routerLink="/" class="brand">
+        <a [routerLink]="i18n.path('/')" class="brand">
           <app-hills-mark />
           <span class="brand__text">
             <span class="brand__name">{{ i18n.t(ui.village) }}</span>
@@ -32,27 +32,59 @@ export const navLinks = [
           </span>
         </a>
 
-        <nav class="site-nav" [class.site-nav--open]="open()" id="site-nav" [attr.aria-label]="i18n.t(ui.menu)">
+        <nav
+          class="site-nav"
+          [class.site-nav--open]="open()"
+          id="site-nav"
+          [attr.aria-label]="i18n.t(ui.menu)"
+        >
           <ul>
             @for (link of links; track link.path) {
               <li>
-                <a [routerLink]="link.path" routerLinkActive="is-active" ariaCurrentWhenActive="page"
-                   [routerLinkActiveOptions]="{ exact: link.exact }">{{ i18n.t(link.label) }}</a>
+                <a
+                  [routerLink]="i18n.path(link.path)"
+                  routerLinkActive="is-active"
+                  ariaCurrentWhenActive="page"
+                  [routerLinkActiveOptions]="{ exact: link.exact }"
+                  >{{ i18n.t(link.label) }}</a
+                >
               </li>
             }
           </ul>
         </nav>
 
         <div class="site-header__tools">
-          <div class="lang-switch" role="group" [class.lang-switch--ml]="i18n.lang() === 'ml'" [attr.aria-label]="i18n.t(ui.language)">
+          <div
+            class="lang-switch"
+            role="group"
+            [class.lang-switch--ml]="i18n.lang() === 'ml'"
+            [attr.aria-label]="i18n.t(ui.language)"
+          >
             <span class="lang-switch__knob" aria-hidden="true"></span>
-            <button type="button" lang="en"
-                    [attr.aria-pressed]="i18n.lang() === 'en'" (click)="i18n.lang.set('en')">English</button>
-            <button type="button" lang="ml"
-                    [attr.aria-pressed]="i18n.lang() === 'ml'" (click)="i18n.lang.set('ml')">മലയാളം</button>
+            <a
+              lang="en"
+              hreflang="en"
+              [href]="i18n.urlIn('en')"
+              [attr.aria-current]="i18n.lang() === 'en' ? 'true' : null"
+              (click)="$event.preventDefault(); i18n.switchTo('en')"
+              >English</a
+            >
+            <a
+              lang="ml"
+              hreflang="ml"
+              [href]="i18n.urlIn('ml')"
+              [attr.aria-current]="i18n.lang() === 'ml' ? 'true' : null"
+              (click)="$event.preventDefault(); i18n.switchTo('ml')"
+              >മലയാളം</a
+            >
           </div>
-          <button type="button" class="menu-button" (click)="open.set(!open())"
-                  aria-controls="site-nav" [attr.aria-expanded]="open()">
+          <button
+            type="button"
+            class="menu-button"
+            (click)="open.set(!open())"
+            aria-controls="site-nav"
+            [attr.aria-expanded]="open()"
+          >
             <app-icon [name]="open() ? 'close' : 'menu'" />
             <span class="visually-hidden">{{ i18n.t(open() ? ui.close : ui.menu) }}</span>
           </button>
@@ -70,7 +102,10 @@ export class SiteHeader {
 
   constructor() {
     inject(Router)
-      .events.pipe(filter((e) => e instanceof NavigationEnd), takeUntilDestroyed())
+      .events.pipe(
+        filter((e) => e instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
       .subscribe(() => this.open.set(false));
   }
 }

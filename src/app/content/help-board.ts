@@ -34,13 +34,19 @@ export const helpText = {
   allCategories: tx('All', 'എല്ലാം'),
   empty: {
     request: tx('No requests right now.', 'ഇപ്പോൾ ആവശ്യങ്ങളൊന്നുമില്ല.'),
-    offer: tx('No services listed yet. Be the first.', 'സേവനങ്ങളൊന്നും ഇതുവരെ ചേർത്തിട്ടില്ല. ആദ്യത്തേത് നിങ്ങളുടേതാകട്ടെ.'),
+    offer: tx(
+      'No services listed yet. Be the first.',
+      'സേവനങ്ങളൊന്നും ഇതുവരെ ചേർത്തിട്ടില്ല. ആദ്യത്തേത് നിങ്ങളുടേതാകട്ടെ.',
+    ),
   },
   opening: tx(
     'The help board is opening soon. You can already see how it works below.',
     'സഹായ ബോർഡ് ഉടൻ തുറക്കും. എങ്ങനെ പ്രവർത്തിക്കുമെന്ന് താഴെ കാണാം.',
   ),
-  loadError: tx('Could not load posts. Check your connection and try again.', 'പോസ്റ്റുകൾ ലോഡ് ചെയ്യാനായില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.'),
+  loadError: tx(
+    'Could not load posts. Check your connection and try again.',
+    'പോസ്റ്റുകൾ ലോഡ് ചെയ്യാനായില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.',
+  ),
   retry: tx('Try again', 'വീണ്ടും ശ്രമിക്കുക'),
   form: {
     title: {
@@ -54,7 +60,10 @@ export const helpText = {
       offer: tx('What do you offer?', 'എന്ത് സേവനമാണ് നൽകുന്നത്?'),
     },
     headingHint: {
-      request: tx('For example: Electrician needed for a wiring fault', 'ഉദാ: വയറിംഗ് തകരാറിന് ഇലക്ട്രീഷ്യനെ വേണം'),
+      request: tx(
+        'For example: Electrician needed for a wiring fault',
+        'ഉദാ: വയറിംഗ് തകരാറിന് ഇലക്ട്രീഷ്യനെ വേണം',
+      ),
       offer: tx('For example: Auto-rickshaw, Cherukunnu stand', 'ഉദാ: ഓട്ടോറിക്ഷ, ചെറുകുന്ന് സ്റ്റാൻഡ്'),
     },
     details: tx('Details', 'വിശദാംശങ്ങൾ'),
@@ -62,7 +71,10 @@ export const helpText = {
     areaHint: tx('For example: Thavam, Pallichal, Kavinisseri', 'ഉദാ: താവം, പള്ളിച്ചാൽ, കവിണിശ്ശേരി'),
     name: tx('Your name', 'നിങ്ങളുടെ പേര്'),
     phone: tx('Phone number', 'ഫോൺ നമ്പർ'),
-    phoneHint: tx('10-digit mobile number. It will be shown on your post.', '10 അക്ക മൊബൈൽ നമ്പർ. ഇത് പോസ്റ്റിൽ കാണിക്കും.'),
+    phoneHint: tx(
+      '10-digit mobile number. It will be shown on your post.',
+      '10 അക്ക മൊബൈൽ നമ്പർ. ഇത് പോസ്റ്റിൽ കാണിക്കും.',
+    ),
     consent: tx(
       'I agree that my name and phone number are shown publicly with this post.',
       'എന്റെ പേരും ഫോൺ നമ്പറും ഈ പോസ്റ്റിനൊപ്പം എല്ലാവർക്കും കാണാമെന്ന് ഞാൻ സമ്മതിക്കുന്നു.',
@@ -87,8 +99,14 @@ export const helpText = {
   rules: {
     title: tx('How it works', 'എങ്ങനെ പ്രവർത്തിക്കുന്നു'),
     items: [
-      tx('Every post is checked by a volunteer before it appears.', 'ഓരോ പോസ്റ്റും ഒരു വളണ്ടിയർ പരിശോധിച്ച ശേഷമേ കാണിക്കൂ.'),
-      tx('Posts disappear after 30 days, or sooner if you ask.', '30 ദിവസത്തിനു ശേഷം പോസ്റ്റുകൾ മാറും; നിങ്ങൾ ആവശ്യപ്പെട്ടാൽ നേരത്തെയും.'),
+      tx(
+        'Every post is checked by a volunteer before it appears.',
+        'ഓരോ പോസ്റ്റും ഒരു വളണ്ടിയർ പരിശോധിച്ച ശേഷമേ കാണിക്കൂ.',
+      ),
+      tx(
+        'Posts disappear after 30 days, or sooner if you ask.',
+        '30 ദിവസത്തിനു ശേഷം പോസ്റ്റുകൾ മാറും; നിങ്ങൾ ആവശ്യപ്പെട്ടാൽ നേരത്തെയും.',
+      ),
       tx('Never pay anyone in advance through the board.', 'ബോർഡ് വഴി ആർക്കും മുൻകൂർ പണം നൽകരുത്.'),
       tx('In an emergency, call 112, not the board.', 'അടിയന്തര ഘട്ടത്തിൽ ബോർഡല്ല, 112 വിളിക്കുക.'),
     ],

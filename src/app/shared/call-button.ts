@@ -9,8 +9,12 @@ import { Icon } from './icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon],
   template: `
-    <a class="call" [class.call--urgent]="urgent()" [href]="'tel:' + phone()"
-       [attr.aria-label]="i18n.t(ui.call) + ' ' + label()">
+    <a
+      class="call"
+      [class.call--urgent]="urgent()"
+      [href]="'tel:' + phone()"
+      [attr.aria-label]="i18n.t(ui.call) + ' ' + label()"
+    >
       <app-icon name="phone" />
       <span>{{ display() }}</span>
     </a>

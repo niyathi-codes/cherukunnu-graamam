@@ -16,7 +16,10 @@ import { ui } from '../core/ui-text';
 import { Icon } from '../shared/icon';
 
 const text = {
-  lead: tx('Water, fields and everyday life around Cherukunnu.', 'ചെറുകുന്നിലെ വെള്ളവും വയലും ദൈനംദിന ജീവിതവും.'),
+  lead: tx(
+    'Water, fields and everyday life around Cherukunnu.',
+    'ചെറുകുന്നിലെ വെള്ളവും വയലും ദൈനംദിന ജീവിതവും.',
+  ),
   open: tx('Open photo', 'ചിത്രം തുറക്കുക'),
   prev: tx('Previous photo', 'മുമ്പത്തെ ചിത്രം'),
   next: tx('Next photo', 'അടുത്ത ചിത്രം'),
@@ -35,9 +38,19 @@ const text = {
     <ul class="wrap gallery">
       @for (photo of photos; track photo.file; let i = $index) {
         <li [id]="photo.file">
-          <button type="button" class="gallery__item" (click)="show(i)"
-                  [attr.aria-label]="i18n.t(text.open) + ': ' + i18n.t(photo.caption)">
-            <img [src]="'images/thumbs/' + photo.file" alt="" loading="lazy" width="640" height="360" />
+          <button
+            type="button"
+            class="gallery__item"
+            (click)="show(i)"
+            [attr.aria-label]="i18n.t(text.open) + ': ' + i18n.t(photo.caption)"
+          >
+            <img
+              [src]="'images/thumbs/' + photo.file"
+              alt=""
+              loading="lazy"
+              width="640"
+              height="360"
+            />
           </button>
           <p class="gallery__caption">{{ i18n.t(photo.caption) }}</p>
         </li>
@@ -48,15 +61,32 @@ const text = {
       @if (photo(); as p) {
         <figure>
           <img [src]="'images/' + p.file" [alt]="i18n.t(p.caption)" />
-          <figcaption>{{ i18n.t(p.caption) }} · {{ current()! + 1 }}/{{ photos.length }}</figcaption>
+          <figcaption>
+            {{ i18n.t(p.caption) }} · {{ current()! + 1 }}/{{ photos.length }}
+          </figcaption>
         </figure>
-        <button type="button" class="viewer__btn viewer__btn--prev" (click)="step(-1)" [attr.aria-label]="i18n.t(text.prev)">
+        <button
+          type="button"
+          class="viewer__btn viewer__btn--prev"
+          (click)="step(-1)"
+          [attr.aria-label]="i18n.t(text.prev)"
+        >
           <app-icon name="prev" />
         </button>
-        <button type="button" class="viewer__btn viewer__btn--next" (click)="step(1)" [attr.aria-label]="i18n.t(text.next)">
+        <button
+          type="button"
+          class="viewer__btn viewer__btn--next"
+          (click)="step(1)"
+          [attr.aria-label]="i18n.t(text.next)"
+        >
           <app-icon name="next" />
         </button>
-        <button type="button" class="viewer__btn viewer__btn--close" (click)="viewer.close()" [attr.aria-label]="i18n.t(ui.close)">
+        <button
+          type="button"
+          class="viewer__btn viewer__btn--close"
+          (click)="viewer.close()"
+          [attr.aria-label]="i18n.t(ui.close)"
+        >
           <app-icon name="close" />
         </button>
       }

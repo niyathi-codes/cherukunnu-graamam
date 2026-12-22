@@ -23,30 +23,48 @@ type SendState = 'idle' | 'sending' | 'sent' | 'failed' | 'limited';
       <div class="board__list">
         <div class="tabs" role="tablist">
           @for (k of kinds; track k) {
-            <button type="button" role="tab" class="tabs__tab" [id]="k === 'offer' ? 'offers' : 'requests'"
-                    [attr.aria-selected]="kind() === k" (click)="kind.set(k)">
+            <button
+              type="button"
+              role="tab"
+              class="tabs__tab"
+              [id]="k === 'offer' ? 'offers' : 'requests'"
+              [attr.aria-selected]="kind() === k"
+              (click)="kind.set(k)"
+            >
               {{ i18n.t(t.tabs[k]) }}
             </button>
           }
         </div>
 
         <div class="chips" role="group">
-          <button type="button" class="chip" [attr.aria-pressed]="category() === null" (click)="category.set(null)">
+          <button
+            type="button"
+            class="chip"
+            [attr.aria-pressed]="category() === null"
+            (click)="category.set(null)"
+          >
             {{ i18n.t(t.allCategories) }}
           </button>
           @for (c of categories; track c.id) {
-            <button type="button" class="chip" [attr.aria-pressed]="category() === c.id" (click)="category.set(c.id)">
+            <button
+              type="button"
+              class="chip"
+              [attr.aria-pressed]="category() === c.id"
+              (click)="category.set(c.id)"
+            >
               {{ i18n.t(c.label) }}
             </button>
           }
         </div>
 
-        @if (board.isLoading()) {
+        @if (board.isLoading() || board.value()?.status === 'later') {
           <p class="empty" aria-live="polite">…</p>
         } @else if (board.error()) {
           <div class="empty">
             <p>{{ i18n.t(t.loadError) }}</p>
-            <button type="button" class="button button--quiet" (click)="board.reload()">{{ i18n.t(t.retry) }}</button>
+            <button type="button" class="button button--quiet" (click)="board.reload()">
+              {{ i18n.t(t.retry) }}
+            </button>
           </div>
         } @else if (closed()) {
           <p class="notice">{{ i18n.t(t.opening) }}</p>
@@ -58,7 +76,10 @@ type SendState = 'idle' | 'sending' | 'sent' | 'failed' | 'limited';
                 <h2 class="post__title">{{ post.title }}</h2>
                 <p class="post__details">{{ post.details }}</p>
                 <div class="post__foot">
-                  <span class="muted">{{ post.name }} · {{ i18n.t(t.posted) }} {{ post.createdAt | date: 'd MMM' }}</span>
+                  <span class="muted"
+                    >{{ post.name }} · {{ i18n.t(t.posted) }}
+                    {{ post.createdAt | date: 'd MMM' }}</span
+                  >
                   <app-call-button [phone]="post.phone" />
                 </div>
               </li>
@@ -84,14 +105,19 @@ type SendState = 'idle' | 'sending' | 'sent' | 'failed' | 'limited';
         @if (sendState() === 'sent') {
           <div class="notice notice--ok" role="status">
             <p>{{ i18n.t(t.form.sent) }}</p>
-            <button type="button" class="button button--quiet" (click)="reset()">{{ i18n.t(t.form.another) }}</button>
+            <button type="button" class="button button--quiet" (click)="reset()">
+              {{ i18n.t(t.form.another) }}
+            </button>
           </div>
         } @else {
           <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
             <fieldset class="segmented">
               <legend>{{ i18n.t(t.form.kind) }}</legend>
               @for (k of kinds; track k) {
-                <label><input type="radio" formControlName="kind" [value]="k" /> {{ i18n.t(t.form.title[k]) }}</label>
+                <label
+                  ><input type="radio" formControlName="kind" [value]="k" />
+                  {{ i18n.t(t.form.title[k]) }}</label
+                >
               }
             </fieldset>
 
@@ -106,9 +132,15 @@ type SendState = 'idle' | 'sending' | 'sent' | 'failed' | 'limited';
 
             <label class="field">
               <span>{{ i18n.t(t.form.heading[form.controls.kind.value]) }}</span>
-              <input formControlName="title" maxlength="80" [placeholder]="i18n.t(t.form.headingHint[form.controls.kind.value])"
-                     [attr.aria-invalid]="showError('title')" />
-              @if (showError('title')) { <small class="field__error">{{ i18n.t(t.form.required) }}</small> }
+              <input
+                formControlName="title"
+                maxlength="80"
+                [placeholder]="i18n.t(t.form.headingHint[form.controls.kind.value])"
+                [attr.aria-invalid]="showError('title')"
+              />
+              @if (showError('title')) {
+                <small class="field__error">{{ i18n.t(t.form.required) }}</small>
+              }
             </label>
 
             <label class="field">
@@ -118,21 +150,40 @@ type SendState = 'idle' | 'sending' | 'sent' | 'failed' | 'limited';
 
             <label class="field">
               <span>{{ i18n.t(t.form.area) }}</span>
-              <input formControlName="area" maxlength="40" [placeholder]="i18n.t(t.form.areaHint)"
-                     [attr.aria-invalid]="showError('area')" />
-              @if (showError('area')) { <small class="field__error">{{ i18n.t(t.form.required) }}</small> }
+              <input
+                formControlName="area"
+                maxlength="40"
+                [placeholder]="i18n.t(t.form.areaHint)"
+                [attr.aria-invalid]="showError('area')"
+              />
+              @if (showError('area')) {
+                <small class="field__error">{{ i18n.t(t.form.required) }}</small>
+              }
             </label>
 
             <div class="field-row">
               <label class="field">
                 <span>{{ i18n.t(t.form.name) }}</span>
-                <input formControlName="name" maxlength="40" autocomplete="name" [attr.aria-invalid]="showError('name')" />
-                @if (showError('name')) { <small class="field__error">{{ i18n.t(t.form.required) }}</small> }
+                <input
+                  formControlName="name"
+                  maxlength="40"
+                  autocomplete="name"
+                  [attr.aria-invalid]="showError('name')"
+                />
+                @if (showError('name')) {
+                  <small class="field__error">{{ i18n.t(t.form.required) }}</small>
+                }
               </label>
               <label class="field">
                 <span>{{ i18n.t(t.form.phone) }}</span>
-                <input formControlName="phone" inputmode="tel" autocomplete="tel" maxlength="14"
-                       [attr.aria-invalid]="showError('phone')" aria-describedby="phone-hint" />
+                <input
+                  formControlName="phone"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  maxlength="14"
+                  [attr.aria-invalid]="showError('phone')"
+                  aria-describedby="phone-hint"
+                />
                 <small id="phone-hint" [class.field__error]="showError('phone')">
                   {{ i18n.t(showError('phone') ? t.form.badPhone : t.form.phoneHint) }}
                 </small>
@@ -145,13 +196,21 @@ type SendState = 'idle' | 'sending' | 'sent' | 'failed' | 'limited';
             </label>
 
             <label class="check">
-              <input type="checkbox" formControlName="consent" [attr.aria-invalid]="showError('consent')" />
+              <input
+                type="checkbox"
+                formControlName="consent"
+                [attr.aria-invalid]="showError('consent')"
+              />
               <span>{{ i18n.t(t.form.consent) }}</span>
             </label>
-            @if (showError('consent')) { <small class="field__error">{{ i18n.t(t.form.needConsent) }}</small> }
+            @if (showError('consent')) {
+              <small class="field__error">{{ i18n.t(t.form.needConsent) }}</small>
+            }
 
             @if (sendState() === 'failed' || sendState() === 'limited') {
-              <p class="field__error" role="alert">{{ i18n.t(sendState() === 'limited' ? t.form.tooMany : t.form.failed) }}</p>
+              <p class="field__error" role="alert">
+                {{ i18n.t(sendState() === 'limited' ? t.form.tooMany : t.form.failed) }}
+              </p>
             }
             @if (closed()) {
               <p class="muted">{{ i18n.t(t.form.closed) }}</p>
@@ -226,7 +285,8 @@ export default class HelpBoardPage {
     this.sendState.set('sending');
     this.api.create(post).subscribe({
       next: () => this.sendState.set('sent'),
-      error: (e: { status?: number }) => this.sendState.set(e.status === 429 ? 'limited' : 'failed'),
+      error: (e: { status?: number }) =>
+        this.sendState.set(e.status === 429 ? 'limited' : 'failed'),
     });
   }
 

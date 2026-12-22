@@ -19,6 +19,8 @@ services, and read about the village's history, places and festivals. In Malayal
 ## How it's built
 
 - **Angular 22**: standalone components, signals, zoneless change detection, new control flow, lazy-loaded routes.
+- **Prebuilt pages.** Every page is prerendered to static HTML (Angular SSG), so search engines and link previews get the full text; the app then hydrates in the browser.
+- **A real address per language.** Malayalam lives at `/…`, English at `/en/…`, each with its own title, description, canonical link and `hreflang` links to the other, plus a sitemap and structured data for the village.
 - **Bilingual without a library.** Every piece of text is a typed `{ en, ml }` pair, and an `I18n` service holds the language in a signal. Switching is instant, nothing is fetched, and the compiler catches a missing translation. Malayalam is the default; the choice is remembered.
 - **Content as data.** Pages render from typed files in `src/app/content/`, so updating a phone number or a festival means editing one line.
 - **Help board backend.** Vercel functions (`api/`) on Postgres (Neon). New posts are validated on the server and saved as pending; volunteers approve them at `/admin`. A hidden honeypot field and a link filter catch bots, each person can post three times a day, and posts drop off after 30 days. Without the backend, the board shows "opening soon" instead of failing.
